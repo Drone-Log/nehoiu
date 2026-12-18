@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nehoiu — istoria orașului, strat cu strat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #140d08; --ink: #f2e8dc; --muted: #c9b8a4; --accent: #e0a458; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.6 "IBM Plex Sans", system-ui, sans-serif; transition: background-color .2s linear; overflow-x: hidden; }
+  canvas#praf { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  svg#rau { position: fixed; left: 0; top: 0; height: 100vh; width: 90px; z-index: 2; pointer-events: none; }
+  .hud { position: fixed; z-index: 5; font-family: "IBM Plex Mono", monospace; }
+  #an { top: 20px; right: 28px; font-size: clamp(28px, 4.4vw, 56px); font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; text-align: right; }
+  #an small { display: block; font: 500 12px "IBM Plex Mono", monospace; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  #adancime { right: 28px; bottom: 24px; font-size: 13px; color: var(--muted); }
+  nav#puncte { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; gap: 10px; }
+  nav#puncte a { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); display: block; position: relative; transition: transform .2s, background .2s; }
+  nav#puncte a.on { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+  nav#puncte a span { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 500 12px "IBM Plex Mono", monospace; color: var(--ink); opacity: 0; transition: opacity .15s; pointer-events: none; }
+  nav#puncte a:hover span, nav#puncte a:focus-visible span { opacity: 1; }
+  .inapoi a { color: inherit; text-decoration: none; }
+  .inapoi { position: fixed; top: 22px; left: 104px; z-index: 6; color: var(--muted); font: 500 13px "IBM Plex Mono", monospace; text-decoration: none; }
+  .inapoi a:hover { color: var(--ink); }
+
+  main { position: relative; z-index: 3; }
+  .intro { min-height: 100vh; display: grid; place-content: center; text-align: center; padding: 0 24px; }
+  .intro h1 { font-family: "Fraunces", serif; font-weight: 300; font-size: clamp(48px, 10vw, 140px); margin: 0; letter-spacing: -.03em; line-height: .95; }
+  .intro p { color: var(--muted); max-width: 520px; margin: 24px auto 0; }
+  .intro .jos { margin-top: 48px; font: 500 12px "IBM Plex Mono", monospace; letter-spacing: .14em; color: var(--muted); animation: puls 2s ease-in-out infinite; }
+  @keyframes puls { 50% { opacity: .35; transform: translateY(-6px); } }
+
+  section.strat { min-height: 110vh; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 120px max(120px, 10vw) 120px 140px; }
+  section.strat:nth-child(odd) .artefact { order: 2; }
+  .linie-strat { position: absolute; left: 0; right: 0; top: 0; height: 40px; width: 100%; }
+  .artefact { display: grid; place-items: center; }
+  .groapa { width: min(320px, 70vw); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; color: var(--accent); position: relative;
+    background: radial-gradient(circle, rgba(0,0,0,.35) 0 55%, transparent 70%);
+    clip-path: circle(0% at 50% 50%); transition: clip-path 1.2s cubic-bezier(.2,.7,.2,1); }
+  .groapa .ic { width: 55%; height: 55%; transform: translateY(40px) rotate(-18deg); opacity: 0; transition: transform 1.2s .3s cubic-bezier(.2,.7,.2,1), opacity .8s .3s; filter: drop-shadow(0 0 18px rgba(224,164,88,.35)); }
+  .vazut .groapa { clip-path: circle(50% at 50% 50%); }
+  .vazut .groapa .ic { transform: none; opacity: 1; }
+  .text .eticheta { font: 500 13px "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .text h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(34px, 5vw, 64px); line-height: 1; margin: 12px 0 20px; letter-spacing: -.02em; }
+  .text p { max-width: 56ch; margin: 0 0 16px; }
+  .text .fapt { color: var(--muted); border-left: 2px solid var(--accent); padding-left: 14px; font-size: 15px; }
+  .poza { margin: 28px 0 0; max-width: 460px; background: #f2e8dc; padding: 10px 10px 12px; transform: rotate(-1.2deg); box-shadow: 0 24px 50px -20px rgba(0,0,0,.7); }
+  .vazut .poza.rand { transform: rotate(-1.2deg); }
+  .poza img { display: block; width: 100%; max-height: 300px; object-fit: cover; filter: sepia(.5) grayscale(.4); transition: filter 1.8s .6s; }
+  .vazut .poza img { filter: none; }
+  .poza figcaption { color: #2a2018; font-size: 13.5px; line-height: 1.4; margin-top: 8px; }
+  .poza figcaption span { display: block; font: 500 10.5px "IBM Plex Mono", monospace; color: #7a6a58; margin-top: 4px; }
+  .poza figcaption a { color: inherit; }
+  .verif { display: inline-block; margin-left: 10px; font: 500 11px "IBM Plex Mono", monospace; padding: 2px 8px; border: 1px dashed currentColor; border-radius: 4px; color: #ffcf8a; vertical-align: middle; letter-spacing: .06em; }
+  .rand { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .vazut .rand { opacity: 1; transform: none; }
+  .vazut .rand:nth-child(2) { transition-delay: .1s; } .vazut .rand:nth-child(3) { transition-delay: .2s; } .vazut .rand:nth-child(4) { transition-delay: .3s; }
+
+  .final { height: 160vh; position: relative; overflow-x: clip; }
+  .final .lipit { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .final svg.munti { position: absolute; left: -5%; width: 110%; bottom: 0; }
+  .final .titlu { position: absolute; top: 22vh; width: 100%; text-align: center; font-family: "Fraunces", serif; font-weight: 300; font-size: clamp(40px, 8vw, 110px); letter-spacing: -.03em; }
+  .final .titlu small { display: block; font: 500 13px "IBM Plex Mono", monospace; letter-spacing: .16em; color: var(--muted); }
+  .lumini circle { animation: clipe 3s ease-in-out infinite; }
+  @keyframes clipe { 50% { opacity: .25; } }
+
+  @media (max-width: 800px) {
+    section.strat { grid-template-columns: 1fr; padding: 120px 24px 80px 56px; gap: 24px; }
+    section.strat:nth-child(odd) .artefact { order: 0; }
+    nav#puncte { display: none; }
+    .inapoi { left: 56px; }
+    #adancime { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+    .groapa { clip-path: none; } .groapa .ic, .rand { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="praf"></canvas>
+<svg id="rau" viewBox="0 0 90 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path id="rau-fundal" d="M45 0 C20 120 70 220 40 340 S70 560 38 680 S65 880 45 1000" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/>
+  <path id="rau-plin" d="M45 0 C20 120 70 220 40 340 S70 560 38 680 S65 880 45 1000" fill="none" stroke="#5fa8c9" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<nav class="inapoi"><a href="index.html" title="Deschide una dintre celelalte variante ale site-ului">↻ altă variantă</a></nav>
+<div class="hud" id="an"><small>anul</small><span>6.000 î.Hr.</span></div>
+<div class="hud" id="adancime">adâncime: −14,0 m</div>
+<nav id="puncte" aria-label="Capitole"></nav>
+
+<main>
+  <header class="intro">
+    <h1>Nehoiu</h1>
+    <p>O coborâre în straturile pământului și o urcare înapoi, până azi. Fiecare strat e o epocă; derulează ca să sapi.</p>
+    <div class="jos">↓ derulează</div>
+  </header>
+  <div id="straturi"></div>
+  <section class="final" id="final">
+    <div class="lipit">
+      <div class="titlu"><small>45°25′ N · 26°18′ E · 450 m</small>Nehoiu, azi</div>
+      <svg class="munti" data-v="0.15" viewBox="0 0 1200 400" preserveAspectRatio="none" style="height:70vh"><path d="M0 400 L0 220 L120 140 L220 200 L340 90 L470 180 L560 120 L700 210 L820 80 L960 190 L1080 130 L1200 200 L1200 400Z" fill="#3b4d6b"/></svg>
+      <svg class="munti" data-v="0.35" viewBox="0 0 1200 400" preserveAspectRatio="none" style="height:55vh"><path d="M0 400 L0 260 L160 200 L260 250 L400 170 L520 240 L660 190 L780 260 L900 180 L1040 250 L1200 210 L1200 400Z" fill="#25344b"/></svg>
+      <svg class="munti" data-v="0.6" viewBox="0 0 1200 400" preserveAspectRatio="none" style="height:38vh"><path d="M0 400 L0 300 L200 260 L360 300 L520 250 L700 310 L860 270 L1040 300 L1200 260 L1200 400Z" fill="#141c29"/>
+        <g class="lumini" fill="#ffd38a"></g></svg>
+    </div>
+  </section>
+</main>
+
+<script src="data.js?v=9"></script>
+<script>
+(function () {
+  const C = window.CAPITOLE;
+  const cont = document.getElementById("straturi");
+  const nav = document.getElementById("puncte");
+  // culorile straturilor, de la adânc la suprafață
+  const ancore = ["#140d08","#21140b","#2e1b0f","#3a2414","#3d2b18","#33301b","#283222","#1f3125","#1f2f2e","#1e2b35","#212a3b","#232942","#242a48","#263252"];
+  // câte o culoare pe capitol, oricâte capitole ar fi
+  const culori = C.map((_, i) => { const x = i / (C.length - 1) * (ancore.length - 1), k = Math.min(ancore.length - 2, Math.floor(x)); return mixHex(ancore[k], ancore[k + 1], x - k); });
+  function mixHex(a, b, t) { const h = s => [1,3,5].map(j => parseInt(s.substr(j,2),16)); const A = h(a), B = h(b); return "#" + A.map((v,j) => Math.round(v + (B[j]-v)*t).toString(16).padStart(2,"0")).join(""); }
+
+  C.forEach((c, i) => {
+    const s = document.createElement("section");
+    s.className = "strat"; s.id = c.id; s.dataset.i = i;
+    s.innerHTML =
+      '<svg class="linie-strat" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">' + linieStrat(i) + '</svg>' +
+      '<div class="artefact"><div class="groapa">' + svgIcon(c.icon) + '</div></div>' +
+      '<div class="text">' +
+        '<div class="eticheta rand">' + c.eticheta + (c.verif ? '<span class="verif">de verificat</span>' : '') + '</div>' +
+        '<h2 class="rand">' + c.titlu + '</h2>' +
+        '<p class="rand">' + c.text + '</p>' +
+        '<p class="fapt rand">' + c.fapt + '</p>' + (c.film ? filmHtml(c.film) : '') +
+        (c.foto ? '<figure class="poza rand"><img src="' + fotoUrl(c.foto.f, 900) + '" alt="' + c.foto.cap + '"' + fotoPos(c.foto) + ' loading="lazy"><figcaption>' + c.foto.cap + '<span>' + fotoCredit(c.foto) + '</span></figcaption></figure>' : '') +
+      '</div>';
+    cont.appendChild(s);
+    const a = document.createElement("a");
+    a.href = "#" + c.id; a.innerHTML = "<span>" + c.titlu + "</span>"; a.setAttribute("aria-label", c.titlu);
+    nav.appendChild(a);
+  });
+
+  function linieStrat(i) {
+    // linie ondulată + pietricele
+    let d = "M0 20", x = 0, r = seed(i + 1);
+    while (x < 1200) { x += 60; d += " Q" + (x - 30) + " " + (10 + r() * 20) + " " + x + " " + (14 + r() * 12); }
+    let pietre = "";
+    for (let k = 0; k < 26; k++) pietre += '<ellipse cx="' + (r() * 1200) + '" cy="' + (8 + r() * 28) + '" rx="' + (2 + r() * 6) + '" ry="' + (1.5 + r() * 3) + '" fill="rgba(255,255,255,' + (.04 + r() * .08) + ')"/>';
+    return '<path d="' + d + '" fill="none" stroke="rgba(224,164,88,.35)" stroke-width="1.5"/>' + pietre;
+  }
+  function seed(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+  // lumini în oraș
+  const lum = document.querySelector(".lumini"), r = seed(42);
+  for (let k = 0; k < 40; k++) lum.insertAdjacentHTML("beforeend", '<circle cx="' + (380 + r() * 460) + '" cy="' + (320 + r() * 70) + '" r="' + (1.5 + r() * 2) + '" style="animation-delay:' + (r() * 3).toFixed(2) + 's"/>');
+
+  // apariția la scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("vazut"); }), { threshold: .3 });
+  document.querySelectorAll("section.strat").forEach(s => io.observe(s));
+
+  // interpolare culori
+  const hex = h => [1,3,5].map(k => parseInt(h.substr(k,2),16));
+  const mix = (a,b,t) => "rgb(" + hex(a).map((v,k) => Math.round(v + (hex(b)[k]-v)*t)).join(",") + ")";
+
+  const elAn = document.querySelector("#an span"), elAd = document.getElementById("adancime");
+  const rau = document.getElementById("rau-plin"), L = rau.getTotalLength();
+  rau.style.strokeDasharray = L;
+  const sectiuni = [...document.querySelectorAll("section.strat")];
+  const puncte = [...nav.children];
+  const munti = [...document.querySelectorAll(".final svg.munti")];
+  const fin = document.getElementById("final");
+
+  // contorul sare doar între ani reali: numără rapid până la anul capitolului
+  let capActiv = -1, animAn = 0;
+  function numaraAn(de, la) {
+    cancelAnimationFrame(animAn);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { elAn.textContent = fmtAn(la); return; }
+    const t0 = performance.now(), d = 900;
+    (function pas(t) {
+      const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      let v = Math.round(de + (la - de) * e); if (v === 0) v = 1;
+      elAn.textContent = fmtAn(v);
+      if (k < 1) animAn = requestAnimationFrame(pas);
+    })(t0);
+  }
+
+  function laScroll() {
+    const y = scrollY, h = innerHeight, mijloc = y + h / 2;
+    const total = document.documentElement.scrollHeight - h;
+    rau.style.strokeDashoffset = L * (1 - y / total);
+
+    // pe ce capitol suntem (fracționar)
+    let f = -1;
+    sectiuni.forEach((s, i) => { const t = s.offsetTop; if (mijloc >= t) f = i + Math.min(1, (mijloc - t) / s.offsetHeight); });
+    f = Math.max(0, f);
+    const i = Math.min(C.length - 1, Math.floor(f)), t = Math.min(1, f - i);
+    const urm = Math.min(C.length - 1, i + 1);
+    const t2 = Math.max(0, (t - .6) / .4); // tranziția spre capitolul următor în ultima parte a secțiunii
+    if (i !== capActiv) { numaraAn(capActiv < 0 ? C[0].an : C[capActiv].an, C[i].an); capActiv = i; }
+    document.body.style.backgroundColor = mix(culori[i], culori[urm], t2);
+    const adanc = 14 * (1 - f / (C.length - 1));
+    elAd.textContent = adanc > 0.05 ? "adâncime: −" + adanc.toFixed(1).replace(".", ",") + " m" : "la suprafață";
+    puncte.forEach((p, k) => p.classList.toggle("on", k === i));
+
+    const fr = fin.getBoundingClientRect();
+    if (fr.top < h) munti.forEach(m => m.style.transform = "translateY(" + (Math.max(0, fr.top) * +m.dataset.v) + "px)");
+    culoarePraf = f / (C.length - 1);
+  }
+  addEventListener("scroll", laScroll, { passive: true });
+  addEventListener("resize", laScroll);
+
+  // particule de praf care urcă
+  const cv = document.getElementById("praf"), ctx = cv.getContext("2d");
+  let culoarePraf = 0, P = [];
+  function dim() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+  dim(); addEventListener("resize", dim);
+  for (let k = 0; k < 90; k++) P.push({ x: Math.random(), y: Math.random(), v: .0004 + Math.random() * .0012, r: .6 + Math.random() * 1.8, o: Math.random() * Math.PI * 2 });
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function cadru() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const c = culoarePraf;
+    // de la praf ocru, la zăpadă albăstruie
+    const col = "rgba(" + Math.round(224 - c * 30) + "," + Math.round(170 + c * 50) + "," + Math.round(110 + c * 130) + ",";
+    P.forEach(p => {
+      p.y -= p.v; p.o += .01; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
+      const x = (p.x + Math.sin(p.o) * .006) * cv.width, y = p.y * cv.height;
+      ctx.fillStyle = col + (.25 + .35 * Math.sin(p.o * 1.7) ** 2) + ")";
+      ctx.beginPath(); ctx.arc(x, y, p.r * devicePixelRatio, 0, 7); ctx.fill();
+    });
+    if (!calm) requestAnimationFrame(cadru);
+  }
+  cadru(); laScroll();
+})();
+  lumina(".poza img");
+</script>
+</body>
+</html>

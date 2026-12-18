@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Nehoiu — istoria orașului de pe Valea Buzăului</title>
+<meta name="description" content="Istoria orașului Nehoiu, de la primii oameni de pe Valea Buzăului până azi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0;background:#f4ede1}</style>
+<script>
+  // La fiecare vizită: una dintre cele trei variante, la întâmplare,
+  // dar niciodată aceeași de două ori la rând. ?v=a|b|c deschide una anume.
+  (function () {
+    var variante = { a: "straturi.html", b: "drumul.html", c: "arhiva.html" };
+    var chei = Object.keys(variante);
+    var ceruta = (new URLSearchParams(location.search).get("v") || "").toLowerCase();
+    var ultima = null;
+    try { ultima = localStorage.getItem("nehoiu-varianta"); } catch (e) {}
+    var alese = variante[ceruta] ? [ceruta] : chei.filter(function (k) { return k !== ultima; });
+    var k = alese[Math.floor(Math.random() * alese.length)];
+    try { localStorage.setItem("nehoiu-varianta", k); } catch (e) {}
+    location.replace(variante[k] + location.hash);
+  })();
+</script>
+</head>
+<body><noscript><p><a href="arhiva.html">Nehoiu — istoria orașului</a></p></noscript></body>
+</html>
