@@ -42,7 +42,8 @@
   .panglica .cursor { position: absolute; top: 8px; bottom: 8px; width: 3px; background: var(--accent); transition: left .25s cubic-bezier(.2,.7,.2,1); border-radius: 2px; }
 
   header.hero { min-height: calc(100vh - 52px); display: grid; align-content: center; padding: 0 8vw; }
-  header.hero h1 { font-weight: 300; font-size: clamp(64px, 14vw, 210px); line-height: .85; margin: 0; letter-spacing: -.04em; }
+  header.hero > .mono { margin-bottom: clamp(18px, 2.4vw, 34px); }
+  header.hero h1 { font-weight: 300; font-size: clamp(64px, 14vw, 210px); line-height: .85; margin: 0; padding-top: .08em; letter-spacing: -.04em; }
   header.hero h1 span { display: inline-block; opacity: 0; transform: translateY(.3em); animation: litera .9s cubic-bezier(.2,.7,.2,1) forwards; }
   @keyframes litera { to { opacity: 1; transform: none; } }
   header.hero p { max-width: 560px; color: var(--muted); font-style: italic; margin-top: 28px; }
