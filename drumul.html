@@ -104,7 +104,7 @@
 <nav class="inapoi"><a href="index.html" title="Deschide una dintre celelalte variante ale site-ului">↻ altă variantă</a></nav>
 <header class="intro">
   <h1>Nehoiu<span>.</span></h1>
-  <p>Drumul vechi de la Brașov la Brăila trece prin Nehoiu de sute de ani. Derulează în jos și pornești pe el: întâi pe jos, apoi cu căruța, apoi cu trenul.</p>
+  <p>Drumul vechi de la Brașov la Brăila trece prin Nehoiu de sute de ani. Derulează în jos și pornești pe el: întâi pe jos, apoi cu căruța, cu trenul și, la urmă, cu mașina.</p>
   <div class="jos">↓ derulează ca să mergi →</div>
 </header>
 
@@ -142,6 +142,16 @@
         <g class="roata"><circle cx="84" cy="70" r="12" fill="#1d1a16"/><path d="M84 60 V80 M74 70 H94" stroke="#f6efe2" stroke-width="2"/></g>
         <g class="roata"><circle cx="42" cy="72" r="10" fill="#1d1a16"/><path d="M42 64 V80 M34 72 H50" stroke="#f6efe2" stroke-width="2"/></g>
       </svg>
+      <svg data-de="14" viewBox="0 0 170 90"><!-- Dacia 1300 -->
+        <path d="M12 68 L11 55 C12 50 18 49 26 48 L44 46 L58 30 C60 28 62 27 66 27 L94 27 C98 27 100 28 103 31 L117 45 L148 49 C155 50 158 53 158 58 L158 68z" fill="#d9902f" stroke="#1d1a16" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M50 46 L61 32 H78 V46z M83 32 H96 L109 46 H83z" fill="#dfeaf0" stroke="#1d1a16" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M80.5 46 V66 M112 47 V66 M54 47 V58 M14 57 H156" fill="none" stroke="#1d1a16" stroke-width="1.2"/>
+        <path d="M58 52 H64 M85 52 H91" stroke="#1d1a16" stroke-width="2" stroke-linecap="round"/>
+        <rect x="151" y="52" width="6" height="7" rx="1.5" fill="#fff3c4" stroke="#1d1a16" stroke-width="1.5"/><rect x="12" y="52" width="4" height="7" fill="#c4462b" stroke="#1d1a16" stroke-width="1.2"/>
+        <path d="M8 66 H22 M146 66 H162" stroke="#8d8a84" stroke-width="4" stroke-linecap="round"/>
+        <g class="roata"><circle cx="40" cy="71" r="11" fill="#1d1a16"/><circle cx="40" cy="71" r="5.5" fill="#d9d4c8"/><path d="M40 66 V76 M35 71 H45" stroke="#1d1a16" stroke-width="1.5"/></g>
+        <g class="roata"><circle cx="127" cy="71" r="11" fill="#1d1a16"/><circle cx="127" cy="71" r="5.5" fill="#d9d4c8"/><path d="M127 66 V76 M122 71 H132" stroke="#1d1a16" stroke-width="1.5"/></g>
+      </svg>
     </div>
     <div class="bara"><div class="fir"></div><div class="umplut"></div></div>
   </div>
@@ -162,7 +172,7 @@
     drum.style.height = (M * 85 + 100) + "vh";
   }
   const panouText = i => P.findIndex(p => p.i === i && p.tip === "text");
-  const iTren = C.findIndex(c => c.id === "goetz"), iCarut = C.findIndex(c => c.id === "mosnenii");
+  const iTren = C.findIndex(c => c.id === "goetz"), iCarut = C.findIndex(c => c.id === "mosnenii"), iMasina = C.findIndex(c => c.id === "blocuri");
   const drum = document.getElementById("drum");
   const vw = () => innerWidth;
 
@@ -252,7 +262,7 @@
       c.style.opacity = .15 + s * .85;
       c.style.transform = "scale(" + (.7 + s * .3) + ") rotate(" + ((i - f) * 6) + "deg)";
     });
-    const epoca = cap >= iTren ? 2 : cap >= iCarut ? 1 : 0;
+    const epoca = cap >= iMasina ? 3 : cap >= iTren ? 2 : cap >= iCarut ? 1 : 0;
     vehicule.forEach((v, k) => v.classList.toggle("on", k === epoca));
     document.querySelectorAll(".roata").forEach(w => w.style.transform = "rotate(" + (dist / 2) + "deg)");
     const cf = progres * (ceruri.length - 1), ci = Math.min(ceruri.length - 2, Math.floor(cf)), ct = cf - ci;
