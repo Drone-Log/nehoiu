@@ -122,20 +122,25 @@
         <path d="M100 10 L104 86" stroke="#1d1a16" stroke-width="3" stroke-linecap="round"/>
         <g fill="#efe7d7" stroke="#1d1a16" stroke-width="2"><ellipse cx="38" cy="64" rx="18" ry="11"/><ellipse cx="134" cy="66" rx="16" ry="10"/></g>
       </svg>
-      <svg data-de="7" viewBox="0 0 170 90"><!-- căruță -->
-        <rect x="40" y="34" width="96" height="26" fill="#8b5a2b" stroke="#1d1a16" stroke-width="2.5"/>
-        <path d="M40 46 L8 50" stroke="#1d1a16" stroke-width="3"/>
-        <g class="roata"><circle cx="60" cy="66" r="16" fill="none" stroke="#1d1a16" stroke-width="3"/><path d="M60 50 V82 M44 66 H76 M49 55 L71 77 M71 55 L49 77" stroke="#1d1a16" stroke-width="2"/></g>
-        <g class="roata"><circle cx="118" cy="66" r="16" fill="none" stroke="#1d1a16" stroke-width="3"/><path d="M118 50 V82 M102 66 H134 M107 55 L129 77 M129 55 L107 77" stroke="#1d1a16" stroke-width="2"/></g>
+      <svg data-de="7" viewBox="0 0 170 90"><!-- căruță cu cal -->
+        <g fill="#4a2f1a" stroke="#1d1a16" stroke-width="1.5"><path class="picior2" d="M107 50 h6 l-1 32 h-5z"/><path class="picior1" d="M131 50 h6 l-1 32 h-5z"/></g>
+        <path d="M103 41 C95 42 95 52 97 62" fill="none" stroke="#1d1a16" stroke-width="4" stroke-linecap="round"/>
+        <path d="M102 42 C103 36 110 36 118 37 C126 38 131 36 135 31 L145 16 L147 11 L150 15 L163 25 C165 28 162 31 159 30 L150 27 L143 43 C141 52 136 55 129 55 C120 57 112 57 106 54 C102 52 101 47 102 42z" fill="#6b4426" stroke="#1d1a16" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M146 14 L133 33" stroke="#1d1a16" stroke-width="4" stroke-linecap="round"/><circle cx="151" cy="20" r="1.3" fill="#1d1a16"/>
+        <g fill="#6b4426" stroke="#1d1a16" stroke-width="1.5"><path class="picior1" d="M103 50 h7 l-1 32 h-5z"/><path class="picior2" d="M134 50 h7 l-1 32 h-5z"/></g>
+        <path d="M78 52 L136 46 M136 34 L139 52" stroke="#1d1a16" stroke-width="3" stroke-linecap="round"/>
+        <rect x="4" y="34" width="76" height="26" fill="#8b5a2b" stroke="#1d1a16" stroke-width="2.5"/>
+        <g class="roata"><circle cx="22" cy="66" r="16" fill="none" stroke="#1d1a16" stroke-width="3"/><path d="M22 50 V82 M6 66 H38 M11 55 L33 77 M33 55 L11 77" stroke="#1d1a16" stroke-width="2"/></g>
+        <g class="roata"><circle cx="62" cy="66" r="16" fill="none" stroke="#1d1a16" stroke-width="3"/><path d="M62 50 V82 M46 66 H78 M51 55 L73 77 M73 55 L51 77" stroke="#1d1a16" stroke-width="2"/></g>
       </svg>
       <svg data-de="10" viewBox="0 0 170 90"><!-- mocănița -->
-        <rect x="30" y="30" width="80" height="34" rx="3" fill="#2f4a3a" stroke="#1d1a16" stroke-width="2.5"/>
-        <rect x="110" y="16" width="38" height="48" fill="#c4462b" stroke="#1d1a16" stroke-width="2.5"/>
-        <rect x="117" y="24" width="24" height="16" fill="#f6efe2" stroke="#1d1a16" stroke-width="2"/>
-        <rect x="40" y="10" width="14" height="20" fill="#1d1a16"/>
-        <g class="roata"><circle cx="52" cy="70" r="12" fill="#1d1a16"/><path d="M52 60 V80 M42 70 H62" stroke="#f6efe2" stroke-width="2"/></g>
-        <g class="roata"><circle cx="86" cy="70" r="12" fill="#1d1a16"/><path d="M86 60 V80 M76 70 H96" stroke="#f6efe2" stroke-width="2"/></g>
-        <g class="roata"><circle cx="128" cy="72" r="10" fill="#1d1a16"/><path d="M128 64 V80 M120 72 H136" stroke="#f6efe2" stroke-width="2"/></g>
+        <rect x="60" y="30" width="80" height="34" rx="3" fill="#2f4a3a" stroke="#1d1a16" stroke-width="2.5"/>
+        <rect x="22" y="16" width="38" height="48" fill="#c4462b" stroke="#1d1a16" stroke-width="2.5"/>
+        <rect x="29" y="24" width="24" height="16" fill="#f6efe2" stroke="#1d1a16" stroke-width="2"/>
+        <rect x="116" y="10" width="14" height="20" fill="#1d1a16"/>
+        <g class="roata"><circle cx="118" cy="70" r="12" fill="#1d1a16"/><path d="M118 60 V80 M108 70 H128" stroke="#f6efe2" stroke-width="2"/></g>
+        <g class="roata"><circle cx="84" cy="70" r="12" fill="#1d1a16"/><path d="M84 60 V80 M74 70 H94" stroke="#f6efe2" stroke-width="2"/></g>
+        <g class="roata"><circle cx="42" cy="72" r="10" fill="#1d1a16"/><path d="M42 64 V80 M34 72 H50" stroke="#f6efe2" stroke-width="2"/></g>
       </svg>
     </div>
     <div class="bara"><div class="fir"></div><div class="umplut"></div></div>
@@ -265,7 +270,7 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = veh.getBoundingClientRect();
     const p = document.createElement("div"); p.className = "fum";
-    p.style.left = (r.left + r.width * .27) + "px"; p.style.top = (r.top + 2) + "px";
+    p.style.left = (r.left + r.width * .67) + "px"; p.style.top = (r.top + 2) + "px";
     scena.appendChild(p);
     p.animate([{ transform: "translate(0,0) scale(.6)", opacity: .9 }, { transform: "translate(-" + (60 + Math.random() * 60) + "px,-" + (60 + Math.random() * 50) + "px) scale(2.6)", opacity: 0 }], { duration: 1400, easing: "ease-out" }).onfinish = () => p.remove();
   }
